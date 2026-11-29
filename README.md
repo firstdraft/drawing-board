@@ -17,9 +17,9 @@ Plan on:
 You need a personal GitHub account and a Claude account that includes Claude Code. To use Codex instead, see
 [Using Codex](#using-codex).
 
-**Taking the First Draft workshop?** Use Part 1 to open Drawing Board and sign in to your agent. Then follow the
-[workshop app lab](https://firstdraft.com/workshop/guide#interview) from that Codespace. Parts 2–4 below walk you
-through a standalone Codespace lab.
+**Taking the First Draft workshop?** Use Part 1 to open Drawing Board and sign in to your agent. Follow the
+[workshop app lab](https://firstdraft.com/workshop/guide#workspace) from that Codespace, starting with its Chrome
+check. Parts 2–4 below walk you through a standalone Codespace lab.
 
 ## Part 1: Set up your Codespace
 
@@ -169,7 +169,7 @@ Build your own idea. No idea yet? Step 6 has a family social network you can bui
 Each Codespace holds one app and saves it to one GitHub repository, so another idea gets a new Codespace.
 
 14. Repeat Part 1 to open a new Codespace from [firstdraft/drawing-board](https://github.com/firstdraft/drawing-board).
-15. Follow the [workshop app lab](https://firstdraft.com/workshop/guide#interview) or repeat steps 5 to 13
+15. Follow the [workshop app lab](https://firstdraft.com/workshop/guide#workspace) or repeat steps 5 to 13
     for a standalone lab. Start with the app Skill and use the new Project's reviewed Setup tab to see which
     services need you to sign in again or supply settings in the new Codespace.
 
