@@ -56,9 +56,10 @@ notes own starting the web app, Cloudinary, Revyl previews, and the Render deplo
   authorized operation with the existing Plan and identities. Do not request the same approval again. If a request
   may already have reached the service, follow the Skill's mode-specific recovery to choose the next command;
   confirmation alone is not a retry instruction.
-- When `firstdraft start` says to log in, start First Draft's login as the Skill describes. If a Render, Neon, Revyl,
-  or Cloudinary step needs a sign-in, ask the user to run the `/workshop-signin` Skill (`$workshop-signin` in Codex);
-  it signs in to First Draft too and redoes only what is missing. Use `bin/agent-doctor --installation-only` for
+- When `firstdraft start` says to log in, start First Draft's login as the Skill describes. In the service-hosted
+  workshop, use the reviewed Project's Setup list and help with a single provider when its step needs it. The
+  `/workshop-signin` Skill (`$workshop-signin` in Codex) is available if the user chooses the full account
+  walkthrough. Use `bin/agent-doctor --installation-only` for
   installation diagnostics and the full `bin/agent-doctor`, which runs `firstdraft start`, to see whether this
   Codespace has a First Draft login without printing it. These are pre-Compile diagnostics; after root adoption, use
   the generated README and the exact Rails error.
