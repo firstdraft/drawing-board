@@ -11,11 +11,15 @@ with no access to your laptop's files.
 Plan on:
 
 - **Setting up your Codespace:** about 5 minutes.
-- **Signing in to your accounts:** about 20 minutes.
+- **Setting up the services your app needs:** allow about 20 minutes during the lab.
 - **Building, launching and previewing your app:** about 45 minutes, or longer for a bigger idea.
 
 You need a personal GitHub account and a Claude account that includes Claude Code. To use Codex instead, see
 [Using Codex](#using-codex).
+
+**Taking the First Draft workshop?** Use Part 1 to open Drawing Board and sign in to your agent. Then follow the
+[workshop app lab](https://firstdraft.com/workshop/guide#interview) from that Codespace. Parts 2–4 below walk you
+through a standalone Codespace lab.
 
 ## Part 1: Set up your Codespace
 
@@ -61,36 +65,37 @@ You need a personal GitHub account and a Claude account that includes Claude Cod
 
    ![Back in the terminal, paste the code after Paste code here if prompted. It shows as stars. Then press Enter.](images/claude-paste-code.png)
 
-## Part 2: Sign in to your accounts
+## Part 2: Get ready to build
 
-When you first try to sign in to First Draft, you'll hit a username/password wall. Ask your instructor for that.
+4. Continue to Part 3 with the agent you just signed in to. Your agent helps you sign in to First Draft
+   when you start the app. Later, the reviewed Project's **Setup** list shows which other services you need.
 
-Every service in this part has a free plan, and the free plan is all you need for the workshop. Some sites make
-it hard to find, or push a paid trial first: don't be fooled. Look for **Free**, **Hobby**, or a way to skip the
-upgrade.
+<details>
+<summary>Optional full sign-in walkthrough</summary>
 
-4. Type `/workshop-signin` and press Enter. Claude signs you in to the services your app uses, **one at a time, in
-   the order below**. For each one, Claude opens its page in a new browser tab and shows you any code; if VS Code
-   asks whether to open the website, choose **Open**. Sign up or approve there, then come back and tell Claude
-   you're done. **Wait for Claude to ask before you start the next one.**
-   - **GitHub** stores your app's code. You're already signed in; Claude only sets the name and email on your
-     commits.
-   - **Render** puts your app on the internet.
-   - **Neon** runs your app's database on the internet. If the page after you approve says "This site can't be
-     reached" (it always does in the browser Codespace), tell Claude. You then make a **personal** Neon API key
-     (profile menu at the top right, **Account settings**, **API keys**; not the organization's API keys) and
-     paste it into a private file, the same way as Cloudinary below.
-   - **Cloudinary** stores the photos people upload to your app. Claude opens a private file in the editor. You copy the three
-     values shown below from Cloudinary's website into it, one after each `=`, and save it (`Ctrl+S`, or `Cmd+S` on
-     a Mac); Claude saves them without showing them. Before it shows the API Secret, Cloudinary may ask for your
-     password or a code it emails you.
+If you want to set up every account first, type `/workshop-signin` in Claude or `$workshop-signin` in Codex. Your
+agent helps with one account at a time. If VS Code asks whether to open a sign-in page, choose **Open**. Choose
+free or Hobby plans. Approve in the browser, then tell your agent you are done.
 
-     ![Cloudinary's API Keys page. Copy 1, the cloud name; 2, the API Key; 3, the API Secret, after clicking the eye to show it.](images/cloudinary-api-keys.png)
-   - **Revyl** shows your iPhone and Android app on a phone in your browser.
-   - **First Draft** plans and builds your app. This is where the username and password wall appears: ask your
-     instructor.
+- **GitHub** stores your app's code. You're already signed in; Claude only sets the name and email on your
+  commits.
+- **Render** puts your app on the internet.
+- **Neon** runs your app's database on the internet. If the page after you approve says "This site can't be
+  reached" (it always does in the browser Codespace), tell Claude. You then make a **personal** Neon API key
+  (profile menu at the top right, **Account settings**, **API keys**; not the organization's API keys) and
+  paste it into a private file, the same way as Cloudinary below.
+- **Cloudinary** stores the photos people upload to your app. Claude opens a private file in the editor. Copy the three
+  values shown below from Cloudinary's website into it, one after each `=`, and save it (`Ctrl+S`, or `Cmd+S` on
+  a Mac); Claude saves them without showing them. Before it shows the API Secret, Cloudinary may ask for your
+  password or a code it emails you.
 
-   When Claude says you're all signed in, go on to Part 3.
+  ![Cloudinary's API Keys page. Copy 1, the cloud name; 2, the API Key; 3, the API Secret, after clicking the eye to show it.](images/cloudinary-api-keys.png)
+- **Revyl** shows your iPhone and Android app on a phone in your browser.
+- **First Draft** plans and builds your app. Sign in with GitHub and approve the code shown by the agent.
+
+When you finish the walkthrough, start a fresh conversation for Part 3.
+
+</details>
 
 ## Part 3: Build your app
 
@@ -106,7 +111,7 @@ Build your own idea. No idea yet? Step 6 has a family social network you can bui
      gives you for step 6.
 
    When Claude builds your app, it moves these materials into `.firstdraft/design`.
-6. Type `/clear` for a fresh conversation, then describe your idea in a sentence or two:
+6. Describe your idea in a sentence or two after the app-building command:
    ```text
    /firstdraft:create-full-stack-app A place for my book club to pick the next book and vote on meeting dates. Read the materials in this folder first.
    ```
@@ -115,44 +120,37 @@ Build your own idea. No idea yet? Step 6 has a family social network you can bui
    ```text
    /firstdraft:create-full-stack-app Help me build a social network for just my family. It should work and look like Instagram so that it's familiar.
    ```
-7. Claude first looks up how similar apps work, then asks a few questions, one at a time. Answer in your own words,
-   or say "you pick". At any point you can say "make the rest of the decisions for me".
+7. Sign in to First Draft if your agent asks. Open its link, sign in with GitHub, check that the displayed code
+   matches, and approve. Tell your agent when you're done. Then answer its questions in your own words or say
+   "you pick". If you're taking the workshop, include an iPhone client for the Revyl preview. Choose Android
+   if you also want it.
 8. A few minutes in, Claude tells you what First Draft will and won't build. If it can build only part of your
    idea, that's expected: continue with what it builds, or switch to the family social network from step 6. Then
-   Claude shows you a summary of the plan. Change anything you like: it's your app. When it looks right, approve
-   it. Building takes about a minute.
+   your agent shows you the reviewed Plan. Once Analysis is valid, open its **Setup** tab and walk through it
+   with your agent. Set up each provider when your app needs it and enter credentials in the provider's private
+   fields or your app's private environment. When the Plan looks right, tell your agent to build it.
 9. Start the web app:
    ```text
    Start the web app.
    ```
-   Claude opens your app in a new browser tab. If your app has sign-in, use the demo login Claude shows you. Try
-   each thing your app lets people do.
+   Run setup and tests as the app's README describes, then open forwarded port 3000 in your browser. If your
+   app has demo accounts, use one to try the first feature.
 10. Save your work to GitHub:
     ```text
     Commit the app and push it to a new private repository on my GitHub account. Give me the link.
     ```
-    Pushing also starts GitHub building your iPhone and Android apps. That takes about five minutes, so carry on.
-11. Put your app on the internet:
-    ```text
-    Deploy this app to Render's free plan with a Neon database. Give me the link when it's live.
-    ```
-    Claude will ask you to create a Render workspace for this app first, so each app gets its own free hours.
-    The first deploy takes a few minutes. Your live app starts with no data: the sample data is only in your
-    Codespace. Sign up on the live app to try it: you are signed in right away. "Forgot password" emails are not
-    sent until an email provider is set up.
+    Pushing starts the configured GitHub builds for the phone clients you selected.
+11. Follow **First deploy** in your app's generated `DEPLOY.md` with your agent. Use Render's dashboard to
+    connect your private repository, create a free web service from the Blueprint, and supply the direct
+    connection to your free Neon database. Try the deployed app from its live URL. If you need an account to
+    test it, follow the generated app's account instructions. Demo records and logins from your Codespace are
+    development data.
 
     ![In Render, click the workspace name at the top left, then New Workspace. Choose the free Hobby plan and name it after your app.](images/render-new-workspace.png)
-12. Try your app on a phone, in your browser:
-    ```text
-    Show me the Android app in Revyl.
-    ```
-    Then:
-    ```text
-    Now show me the iPhone app.
-    ```
-    The link opens a phone in your browser. If Revyl asks you to sign in, use the same account as before. Inside
-    your app, sign in with the same demo login as in your Codespace. While the phone preview runs, your Codespace's
-    web app is public so the phone can reach it; Claude makes it private again when you are done.
+12. In the workshop, everyone tries their iPhone app in Revyl. Follow `IOS_PREVIEW.md` if your Plan selected
+    iPhone, and `ANDROID_PREVIEW.md` if you also chose Android. Use the Revyl account you set up for the preview.
+    If the device connects to your Codespace, use disposable data and make port 3000 private again after
+    stopping the preview.
 13. Make it yours. Ask for one change at a time, then try it in your Codespace. Some ideas, with the examples
     swapped for your own:
     ```text
@@ -171,9 +169,9 @@ Build your own idea. No idea yet? Step 6 has a family social network you can bui
 Each Codespace holds one app and saves it to one GitHub repository, so another idea gets a new Codespace.
 
 14. Repeat Part 1 to open a new Codespace from [firstdraft/drawing-board](https://github.com/firstdraft/drawing-board).
-15. Type `/workshop-signin` again. Your accounts already exist, so each sign-in only needs your approval. Paste your
-    Cloudinary values (and Neon key, if you made one) again: each Codespace keeps its own copy.
-16. Repeat steps 5 to 13 in the new Codespace.
+15. Follow the [workshop app lab](https://firstdraft.com/workshop/guide#interview) or repeat steps 5 to 13
+    for a standalone lab. Start with the app Skill and use the new Project's reviewed Setup tab to see which
+    services need you to sign in again or supply settings in the new Codespace.
 
 ## If something goes wrong
 
@@ -190,6 +188,9 @@ Each Codespace holds one app and saves it to one GitHub repository, so another i
 
 - To come back to a project, open [your codespaces](https://github.com/codespaces), choose its Codespace, and type
   `claude --continue` in the terminal. Your sign-ins stay while the Codespace exists.
+- Continue editing your saved Rails app in its repository. For a deployed app, follow the
+  [maintenance steps](https://firstdraft.com/workshop/guide#maintenance) with your agent. Use a separate runner
+  for scheduled maintenance, because the Codespace can stop when idle.
 - A Codespace stops after 30 minutes without use, and GitHub deletes a stopped Codespace after 30 days. Your app
   is safe on GitHub once you have pushed it. Delete Codespaces you no longer need: free GitHub accounts include a
   limited amount of Codespaces use each month.
@@ -205,8 +206,8 @@ browser.
 ## Using Codex
 
 Codex is also installed. In step 3, run `codex login --device-auth`: open the link it shows, sign in to ChatGPT,
-and enter the code from the terminal. Then run `codex`. Type `$workshop-signin` instead of `/workshop-signin`,
-`/new` instead of `/clear`, and `$firstdraft:create-full-stack-app` instead of `/firstdraft:create-full-stack-app`.
-Everything else is the same; to pick up later, run `codex resume`.
+and enter the code from the terminal. Then run `codex`. Start the app with `$firstdraft:create-full-stack-app`.
+The optional full sign-in walkthrough is `$workshop-signin`. Use `/new` to start a fresh conversation or
+`codex resume` to pick up later.
 
 Maintaining this template? Read the [maintainer guide](https://github.com/firstdraft/dockerfiles/blob/main/drawing-board/README.md).

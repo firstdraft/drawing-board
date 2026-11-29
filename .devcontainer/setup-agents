@@ -146,5 +146,6 @@ neonctl --version
 revyl --version
 
 printf '\nDrawing Board setup complete.\n'
-printf 'Next: run `claude` (or `codex`) and sign in, then type /workshop-signin (README Part 2).\n'
-printf 'Then start building with README Part 3.\n'
+printf 'Next: run `claude` or `codex` and sign in to your agent (README Part 1).\n'
+printf 'Start your app with /firstdraft:create-full-stack-app in Claude or $firstdraft:create-full-stack-app in Codex.\n'
+printf 'For the First Draft workshop app lab, follow https://firstdraft.com/workshop/guide. For the standalone Codespace, see README Parts 2 and 3.\n'

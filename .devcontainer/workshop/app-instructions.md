@@ -1,8 +1,13 @@
 # Workshop apps in this Codespace
 
-Added by the Drawing Board. Where these notes differ from an app's own guides or a provider's
-guidance, follow these notes, except on testing, where the app's `AGENTS.md` and README govern.
-Never print secrets, show a file that holds one, or ask the user to paste one into the chat.
+Added by the Drawing Board.
+
+Follow the app's `AGENTS.md` and generated guides. Use the platform steps below for local testing and previews.
+When the user follows the First Draft workshop guide, start with the app Skill. After the interview, walk through
+the reviewed Project's Setup list with them and follow the dashboard steps in the generated `DEPLOY.md`. Help
+with the provider the user needs at that step. Use `/workshop-signin` only when the user explicitly chooses the
+kit's full sign-in walkthrough. Have the user enter secrets directly in their local app environment or the
+provider's private fields. Keep values out of chat, command output, and Git.
 
 ## Files the user wants to use
 - The user adds files, such as a design zip, by dragging them into VS Code's file list. Unzip a
@@ -48,21 +53,19 @@ Never print secrets, show a file that holds one, or ask the user to paste one in
   has a remote, push there.
 
 ## Photo and file uploads (Cloudinary)
-- An app with uploads (`config/initializers/cloudinary.rb` exists) needs `CLOUDINARY_URL`. The
-  sign-in saved the user's key in `~/.workshop/cloudinary.env`. Never print it, show a file that
-  holds it, or ask the user for it.
-- Before starting such an app's web app, run `bash ~/.workshop/cloudinary.sh install .`. It writes
-  the key into `.env.development.local` without printing it; restart the web app if it was
-  already running. If it prints `MISSING`, the user runs `/workshop-signin` (it redoes only what
-  is missing), then run it again.
-- An upload failing with `KeyError: key not found: "CLOUDINARY_URL"` means the key is missing:
-  locally, run the install above; on Render, the service was created without it, so delete it and
-  create it again with the recipe, reusing the same Neon project.
+- For an app with uploads, follow its README. The user can set `CLOUDINARY_URL` directly in the app's private
+  `.env.development.local`. If they already set it there, use it as is. If they previously saved it through
+  the kit and the app has no local value, offer `bash ~/.workshop/cloudinary.sh install .` to copy it without
+  printing it. If the helper says `MISSING`, have the user set the app-local value directly. Restart a running
+  development server after changing the setting.
+- At Blueprint creation, have the user enter `CLOUDINARY_URL` in Render's private prompt. If an existing
+  service is missing it, have them set it in that service's private **Environment** settings and redeploy
+  if needed. Keep the existing service and database.
 
 ## iPhone and Android preview
-- Preview both with Revyl. GitHub builds the app from the pushed commit: do not install Xcode, a
-  JDK, the Android SDK or an Emulator, and skip the guides' Emulator, tunnel and Mac steps.
-- Use the guides' Codespace route instead of a tunnel: with the web app running, make port 3000
+- In the workshop, preview the iPhone app with Revyl. Preview Android when the user chose it. GitHub builds the
+  selected client from the pushed commit, so use the generated guides' hosted preview steps.
+- For a development preview use the guides' Codespace route. With the web app running, make port 3000
   public with `gh codespace ports visibility 3000:public -c "$CODESPACE_NAME"`. The address is
   `https://$CODESPACE_NAME-3000.$GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN`. Check that
   `<URL>/up` returns 200. Tell the user the web app is public while the phone preview runs.
@@ -73,8 +76,9 @@ Never print secrets, show a file that holds one, or ask the user to paste one in
   same Revyl account as the CLI (`revyl auth status` shows it). If Revyl asks them to sign in,
   they sign in with that account.
 - If the user has no Revyl account yet, they sign up at `https://app.revyl.ai/signup` with
-  Continue with GitHub and create their own organization (never join someone else's), then sign
-  the CLI in with `/workshop-signin`.
+  Continue with GitHub and create their own organization. For a Revyl CLI sign-in, use
+  `bash ~/.workshop/login.sh start revyl`, let the user approve in the browser, then run
+  `bash ~/.workshop/login.sh wait revyl`.
 - One Revyl device at a time, and stop it as soon as the user is done looking:
   `bin/<platform> preview revyl stop`. Stop output with `"stop_requested": true` and
   `"stopped": false` is normal: the device takes about 15 seconds to shut down. Wait until
@@ -84,8 +88,9 @@ Never print secrets, show a file that holds one, or ask the user to paste one in
   `gh codespace ports visibility 3000:private -c "$CODESPACE_NAME"`.
 - "Concurrency limit reached" means the previous device is still shutting down. Wait 15-30
   seconds, run the stop again (or have the user stop it on the Revyl dashboard under Sessions),
-  then retry. Ignore any upgrade hint: the free plan is enough. Never suggest a paid plan or
-  adding a card.
+  then retry. Check the user's Revyl allowance before starting another device.
+- For a deployed app with disposable lab data, use its Render HTTPS origin as `--server`. Open that URL to
+  wake the app first. The preview uses that app's data.
 - If GitHub refuses the build dispatch with HTTP 403, the user opens the repository's
   **Actions** tab, runs the platform's artifact workflow on their branch, and you rerun the
   preview.
@@ -93,36 +98,29 @@ Never print secrets, show a file that holds one, or ask the user to paste one in
   Play.
 
 ## Deploying to Render
-- Follow the "Deploy from the command line" section of the app's `DEPLOY.md`, with these
-  additions:
-- Each app gets its own Render workspace, because Render's 750 free instance hours a month are
-  per workspace and running out suspends every free web service in it. The Render CLI cannot
-  create a workspace, so before an app's first deploy, run
-  `bash ~/.workshop/open.sh https://dashboard.render.com` (also give them the printed link) and
-  have the user create one: the workspace switcher, then **New workspace**, the **Hobby** plan (no
-  monthly fee), named after the app. Then run `render workspaces -o json --confirm` and
-  `render workspace set <ID> --confirm` with its ID. The sign-in's workspace only makes the CLI
-  work. Before later `render` commands for an app, set its workspace again if another app's is
-  active.
-- Render allows five Hobby workspaces per account. If the **New workspace** form shows Hobby as
-  "Limit reached" and offers Pro instead, never choose Pro or any paid plan. Deploy into an
-  existing workspace instead, the one with the fewest free web services, and tell the user the app
-  shares that workspace's 750 free hours.
-- Run `neonctl` only after `bash ~/.workshop/auth.sh check neon` passes: signed out, it starts a
-  browser sign-in that cannot finish here. If it fails, the user runs `/workshop-signin`.
-- Never use `npx get-db`, `neon-new`, neon.new, `neon claim` or any other claimable or no-account
-  database: they run PostgreSQL 17, and the deploy fails with `function uuidv7() does not exist`.
-  Use the new Neon project on PostgreSQL 18 that `DEPLOY.md` creates, and its direct connection
-  string, not pooled, even where Neon guidance advises pooled.
-- Pass `--confirm` to every `render` command, and `-o json` when you read its output; without
-  them it can wait for input forever. List services with `render services list -o json --confirm`.
-- Keep the database URL, `SECRET_KEY_BASE` and `CLOUDINARY_URL` in shell variables, as `DEPLOY.md`
-  does, and never print them. For an app with uploads, skip `DEPLOY.md`'s `read -rs
-  CLOUDINARY_URL`: start the same one command with `. ~/.workshop/cloudinary.env &&`, which sets
-  the variable for `--env-var "CLOUDINARY_URL=$CLOUDINARY_URL"`.
-- If Render cannot reach the GitHub repository, the user adds it to Render's GitHub app:
-  `bash ~/.workshop/open.sh https://github.com/apps/render/installations/new`. A new workspace may
-  need its own GitHub connection: if Render still cannot see the repository, they connect GitHub
-  in that workspace's settings on the Render dashboard.
-- Give the user the live URL when the newest deploy is `live`. The deployed app starts empty:
-  sample records are for development only.
+- In the workshop, follow **First deploy** in the app's `DEPLOY.md`. Use Render's dashboard to authorize the
+  private repository and create the Blueprint. Confirm the service is **Free**. Use a Neon Free project with
+  the PostgreSQL version and region named in that guide. The user enters the direct connection as
+  `DATABASE_URL` in the Blueprint, along with any prompted app settings from the reviewed Setup list.
+- Use the app's Hobby workspace or choose a new one when available. If Render offers a paid workspace because
+  the Hobby workspace limit was reached, use an existing Hobby workspace and explain that free hours are
+  shared. Once the intended commit is live, give the user the app's URL and check the app with them.
+
+### If the user chooses the command line
+- Follow **Deploy from the command line** in `DEPLOY.md`. Sign in to Render and Neon individually. Start a
+  missing CLI sign-in with `bash ~/.workshop/login.sh start render` or `start neon`, then use `wait render` or
+  `wait neon` after the user approves. Before starting Neon's CLI sign-in, have the user open their Neon
+  account in the browser. Its approval link expires quickly.
+- In a browser Codespace, Neon's CLI approval may return to an unreachable local address. If it does, stop
+  that login with `bash ~/.workshop/login.sh stop neon`. The user can create a personal Neon API key and
+  paste it into the private file opened by `bash ~/.workshop/neon-key.sh open`. Have them save that file,
+  then run `bash ~/.workshop/neon-key.sh save`. It stores the key for the Neon CLI and removes the form
+  after a successful check. Run `bash ~/.workshop/auth.sh check neon` before using other Neon CLI commands.
+- Create or select the Hobby workspace in the dashboard, then run `render workspaces -o json --confirm` and
+  `render workspace set <ID> --confirm`. Confirm the intended workspace before running commands for another
+  app. Use `--confirm` for Render CLI commands and `-o json` when reading the result.
+- Check the app's `DEPLOY.md` for the Neon PostgreSQL version and region. For `neonctl projects create`,
+  use `neonctl orgs list -o json` to find the organization ID for `--org-id` when required. Use the direct
+  connection string with pooling off.
+- Follow the guide's hidden input and shell-variable steps for secrets. If Render cannot see the private
+  repository, have the user give its GitHub app access through Render's dashboard.
