@@ -92,18 +92,15 @@ git_with_application() {
     git -c core.autocrlf=false -c core.fileMode=true "$@"
 }
 
+node "${root}/script/application-repository-inventory.mjs" firstdraft-paths "${application_root}" \
+  >"${expected_firstdraft_paths_path}"
 git_with_application -c core.excludesFile=/dev/null add --all -- :/
-git_with_application --literal-pathspecs add --force -- \
-  .firstdraft/gaps.json \
-  .firstdraft/submitted-foundation-plan.json
-
-printf '%s\0' \
-  .firstdraft/gaps.json \
-  .firstdraft/submitted-foundation-plan.json >"${expected_firstdraft_paths_path}"
+git_with_application --literal-pathspecs add --force \
+  --pathspec-from-file="${expected_firstdraft_paths_path}" --pathspec-file-nul
 git_with_application --literal-pathspecs ls-files -z --cached -- .firstdraft \
   >"${actual_firstdraft_paths_path}"
 if ! cmp -s "${expected_firstdraft_paths_path}" "${actual_firstdraft_paths_path}"; then
-  echo "The generated application .firstdraft directory must contain only the submitted Plan and GapSet." >&2
+  echo "Unexpected file under application/.firstdraft outside the submitted Plan, GapSet and declared Screens." >&2
   exit 1
 fi
 
