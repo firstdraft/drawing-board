@@ -25,8 +25,10 @@ notes own starting the web app, Cloudinary, Revyl previews, and the Render deplo
   with the current approved revision. For a Plan-only Project, run `plan compile`. Both write to the current
   folder by default. Compile approval covers moving Drawing Board into `.firstdraft/design/`.
   If root eligibility fails, preserve the workspace and selected output mode, and explain the exact refusal.
-- After root adoption, keep the existing `.git` and any remote. Inspect and commit the staged generated baseline,
-  checking that no real credentials or private CLI state are staged. Reviewed public demo logins in the generated
+- After root adoption, keep the existing `.git` and any remote. For published Screens, follow
+  [Commit the reviewed Screens](.devcontainer/workshop/app-instructions.md#commit-the-reviewed-screens) in the
+  installed workshop notes. Inspect and commit the generated baseline, checking that no real credentials or
+  private CLI state are staged. Reviewed public demo logins in the generated
   README, development seeds, and submitted Plan are expected; preserve them. When the user asks to save the app to
   GitHub, [publish this Codespace](#save-the-app-to-github) to their own private repository, then verify the baseline
   arrived. If a remote already exists, show it and push there instead. Never infer publication permission from

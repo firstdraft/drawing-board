@@ -14,6 +14,21 @@ provider's private fields. Keep values out of chat, command output, and Git.
   design into the project folder before the first Compile. Compiling into the current folder keeps
   it under `.firstdraft/design/`.
 
+## Commit the reviewed Screens
+
+Root Compile preserves the Git status of newly authored Screens. When it returns a Screen revision, run this
+from the generated app root before editing or committing the baseline. The archived Drawing Board helper lists
+the submitted Plan, GapSet, board and every source and asset the board declares.
+
+```bash
+set -o pipefail
+node .firstdraft/design/script/application-repository-inventory.mjs firstdraft-paths . |
+  git -c core.autocrlf=false --literal-pathspecs add --force --pathspec-from-file=- --pathspec-file-nul
+```
+
+Inspect the staged files and commit the generated baseline. Private CLI state stays under
+`.firstdraft/design/.firstdraft/`.
+
 ## Setup and specs
 - After Compile, set up the app, build its assets and run its specs as its README says. The app's
   `AGENTS.md` says how to treat the results and when to start the preview.

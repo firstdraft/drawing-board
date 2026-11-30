@@ -140,6 +140,7 @@ Build your own idea. No idea yet? Step 6 has a family social network you can bui
     ```text
     Commit the app and push it to a new private repository on my GitHub account. Give me the link.
     ```
+    Open the new repository and check that `.firstdraft/design/sketches/` contains the Screens you reviewed.
     Pushing starts the configured GitHub builds for the phone clients you selected.
 11. Follow **First deploy** in your app's generated `DEPLOY.md` with your agent. Use Render's dashboard to
     connect your private repository, create a free web service from the Blueprint, and supply the direct
