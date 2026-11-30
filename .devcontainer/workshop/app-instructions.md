@@ -26,8 +26,9 @@ node .firstdraft/design/script/application-repository-inventory.mjs firstdraft-p
   git -c core.autocrlf=false --literal-pathspecs add --force --pathspec-from-file=- --pathspec-file-nul
 ```
 
-Inspect the staged files and commit the generated baseline. Private CLI state stays under
-`.firstdraft/design/.firstdraft/`.
+If the planning session produced implementation notes, read `.firstdraft/design/implementation-notes.md` and
+stage that file explicitly. Inspect the staged files and commit the generated baseline. When saving later
+changes, stage the app files you edited. Imported design folders can contain private files of their own.
 
 ## Setup and specs
 - After Compile, set up the app, build its assets and run its specs as its README says. The app's
