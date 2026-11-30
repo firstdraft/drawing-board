@@ -51,9 +51,9 @@ changes, stage the app files you edited. Imported design folders can contain pri
   ```
 
 ## Web app
-- To start the preview, run the web app in the background and keep it running all session:
-  `bin/dev </dev/null >log/bin-dev.log 2>&1`. Rails already admits this Codespace's forwarded
-  address. Open `https://$CODESPACE_NAME-3000.$GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN` for the
+- To start the preview, run `nohup bin/dev </dev/null >"$HOME/.workshop/bin-dev.log" 2>&1 &` and keep it running
+  through the session. Keep the log outside the app directory so the CSS watcher can settle. Rails admits this
+  Codespace's forwarded address. Open `https://$CODESPACE_NAME-3000.$GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN` for the
   user with `bash ~/.workshop/open.sh <URL>`, and also give them that link. Keep port 3000
   **private** for this; the user's own browser is signed in to GitHub and can open it.
 - Do not run `bin/ci` while the web app is running: its setup step reinstalls JavaScript packages
