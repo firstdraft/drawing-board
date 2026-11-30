@@ -14,6 +14,22 @@ provider's private fields. Keep values out of chat, command output, and Git.
   design into the project folder before the first Compile. Compiling into the current folder keeps
   it under `.firstdraft/design/`.
 
+## Commit the reviewed Screens
+
+Root Compile preserves the Git status of newly authored Screens. When it returns a Screen revision, run this
+from the generated app root before editing or committing the baseline. The archived Drawing Board helper lists
+the submitted Plan, GapSet, board and every source and asset the board declares.
+
+```bash
+set -o pipefail
+node .firstdraft/design/script/application-repository-inventory.mjs firstdraft-paths . |
+  git -c core.autocrlf=false --literal-pathspecs add --force --pathspec-from-file=- --pathspec-file-nul
+```
+
+If the planning session produced implementation notes, read `.firstdraft/design/implementation-notes.md` and
+stage that file explicitly. Inspect the staged files and commit the generated baseline. When saving later
+changes, stage the app files you edited. Imported design folders can contain private files of their own.
+
 ## Setup and specs
 - After Compile, set up the app, build its assets and run its specs as its README says. The app's
   `AGENTS.md` says how to treat the results and when to start the preview.
@@ -35,9 +51,9 @@ provider's private fields. Keep values out of chat, command output, and Git.
   ```
 
 ## Web app
-- To start the preview, run the web app in the background and keep it running all session:
-  `bin/dev </dev/null >log/bin-dev.log 2>&1`. Rails already admits this Codespace's forwarded
-  address. Open `https://$CODESPACE_NAME-3000.$GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN` for the
+- To start the preview, run `nohup bin/dev </dev/null >"$HOME/.workshop/bin-dev.log" 2>&1 &` and keep it running
+  through the session. Keep the log outside the app directory so the CSS watcher can settle. Rails admits this
+  Codespace's forwarded address. Open `https://$CODESPACE_NAME-3000.$GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN` for the
   user with `bash ~/.workshop/open.sh <URL>`, and also give them that link. Keep port 3000
   **private** for this; the user's own browser is signed in to GitHub and can open it.
 - Do not run `bin/ci` while the web app is running: its setup step reinstalls JavaScript packages

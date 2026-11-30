@@ -66,7 +66,10 @@ esac
 # Downloads one pinned release asset and stops unless it matches its pinned SHA-256.
 download_verified() {
   local url="$1" expected="$2" destination="$3"
-  curl -fsSL -o "$destination" "$url"
+  if ! curl -fsSL -o "$destination" "$url"; then
+    echo "Retrying $url with a fresh GitHub release redirect." >&2
+    curl -fsSL -o "$destination" "$url?download=$(date +%s)"
+  fi
   node -e '
     const [file, expected] = process.argv.slice(1);
     const actual = require("node:crypto").createHash("sha256")

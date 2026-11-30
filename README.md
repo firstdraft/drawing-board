@@ -124,11 +124,12 @@ Build your own idea. No idea yet? Step 6 has a family social network you can bui
    matches, and approve. Tell your agent when you're done. Then answer its questions in your own words or say
    "you pick". If you're taking the workshop, include an iPhone client for the Revyl preview. Choose Android
    if you also want it.
-8. A few minutes in, Claude tells you what First Draft will and won't build. If it can build only part of your
-   idea, that's expected: continue with what it builds, or switch to the family social network from step 6. Then
-   your agent shows you the reviewed Plan. Once Analysis is valid, open its **Setup** tab and walk through it
-   with your agent. Set up each provider when your app needs it and enter credentials in the provider's private
-   fields or your app's private environment. When the Plan looks right, tell your agent to build it.
+8. Claude explains which parts of your idea First Draft can build. Continue with those parts or switch to the
+   family social network from step 6. Open the Project link and try your screens in the **Desktop** and **Mobile**
+   views of the **Screens** tab. Check the sample records, who can do what, and any gaps. Ask for changes in the
+   same conversation. Once Analysis is valid, open **Setup** and walk through it with your agent. Enter credentials
+   in the provider's private fields or your app's private environment when needed. When the screens and Plan look
+   right, tell your agent to build that revision.
 9. Start the web app:
    ```text
    Start the web app.
@@ -139,6 +140,7 @@ Build your own idea. No idea yet? Step 6 has a family social network you can bui
     ```text
     Commit the app and push it to a new private repository on my GitHub account. Give me the link.
     ```
+    Open the new repository and check that `.firstdraft/design/sketches/` contains the Screens you reviewed.
     Pushing starts the configured GitHub builds for the phone clients you selected.
 11. Follow **First deploy** in your app's generated `DEPLOY.md` with your agent. Use Render's dashboard to
     connect your private repository, create a free web service from the Blueprint, and supply the direct

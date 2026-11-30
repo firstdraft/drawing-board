@@ -1,6 +1,6 @@
 services:
   rails-app:
-    image: ghcr.io/firstdraft/drawing-board-workspace@sha256:06602be5cc829d5142c12b06c505dbf8353a3ade6751ca4bf01a785ea2c3e6e3
+    image: ghcr.io/firstdraft/drawing-board-workspace@sha256:bd687517bba9cfb91de62ddbf3f415f41096ec5c66a0bf56b6bf10ab116397cc
     volumes:
       - ..:/workspaces/drawing-board:cached
     command: sleep infinity
