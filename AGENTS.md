@@ -45,8 +45,6 @@ notes own starting the web app, Cloudinary, Revyl previews, and the Render deplo
 - If a Codespaces forwarded-port URL reaches Rails' **Blocked hosts** page, add that exact forwarded host to
   development's `config.hosts`, note it under "First Draft defects" in `.firstdraft/design/implementation-notes.md`,
   and continue. Do not clear `config.hosts`.
-- Do not use `plan compile --github`: the workshop saves this Codespace's own repository instead. No Compile mode
-  deploys the application.
 - Run every First Draft command the way the Skill shows, through its helper. The helper runs the CLI inside the
   First Draft plugin, which is the only First Draft install here and uses production, `https://firstdraft.com`, by
   default. Outside the Skill, `bash ~/.workshop/firstdraft.sh <arguments>` runs the same CLI. Do not install another

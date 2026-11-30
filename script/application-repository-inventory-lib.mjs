@@ -124,6 +124,7 @@ export function committedInventory(root, gitDirectory) {
 
     const contents = execFileSync("git", ["--git-dir", gitDirectory, "cat-file", "blob", object], {
       maxBuffer: Number(size) + 1,
+      stdio: ["ignore", "pipe", "inherit"],
     });
     records.push({path: relativePath, mode, sha256: sha256(contents)});
     start = end + 1;
