@@ -177,6 +177,9 @@ Each Codespace holds one app and saves it to one GitHub repository, so another i
 
 ## If something goes wrong
 
+- **If reopening a Codespace gives you HTTP ERROR 502**, ask your agent to check whether the app answers
+  `/ready` on port 3000. If it does, open **Ports**, right-click **3000**, and choose **Stop Forwarding Port**.
+  Choose **Add Port**, enter **3000**, and open its **Private** address again.
 - **The page stopped loading:** type `Restart the web app.`
 - **Claude seems stuck:** press `Esc`, then type `continue`.
 - **Building seems stuck for more than five minutes:** type `Cancel the stuck compile and try again.`
