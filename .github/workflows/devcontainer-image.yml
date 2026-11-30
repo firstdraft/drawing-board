@@ -19,7 +19,7 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: firstdraft/dockerfiles/drawing-board/image@07174f0b5257636dfafddca8e60e289a5a902b3c
+      - uses: firstdraft/dockerfiles/drawing-board/image@f7ba4dbd3ff038d326a415186968e03371776bb5
 
   verify:
     needs: build
@@ -31,4 +31,4 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: firstdraft/dockerfiles/drawing-board/image/verify@07174f0b5257636dfafddca8e60e289a5a902b3c
+      - uses: firstdraft/dockerfiles/drawing-board/image/verify@f7ba4dbd3ff038d326a415186968e03371776bb5

@@ -3,6 +3,9 @@ import fs from "node:fs";
 import path from "node:path";
 import {execFileSync} from "node:child_process";
 
+const screenDirectory = ".firstdraft/design/sketches";
+const screenAssetExtensions = new Set([".css", ".png", ".jpg", ".jpeg", ".webp", ".svg", ".woff2"]);
+
 function sha256(contents) {
   return crypto.createHash("sha256").update(contents).digest("hex");
 }
@@ -26,26 +29,63 @@ export function readNulPaths(sourcePath) {
   return paths.sort();
 }
 
+function regularApplicationFile(physicalRoot, relativePath) {
+  const absolutePath = path.join(physicalRoot, ...relativePath.split("/"));
+  let physicalPath;
+  let statistics;
+
+  try {
+    physicalPath = fs.realpathSync(absolutePath);
+    statistics = fs.lstatSync(absolutePath);
+  } catch (error) {
+    throw new Error(`Generated application file is unavailable: ${relativePath}`, {cause: error});
+  }
+
+  if (physicalPath !== absolutePath || !statistics.isFile() || statistics.isSymbolicLink()) {
+    throw new Error(`Unsupported generated application entry: ${relativePath}`);
+  }
+  return {absolutePath, statistics};
+}
+
+export function firstDraftPaths(root) {
+  const paths = [".firstdraft/gaps.json", ".firstdraft/submitted-foundation-plan.json"];
+  const physicalRoot = fs.realpathSync(root);
+  const boardPath = `${screenDirectory}/board.json`;
+  if (!fs.existsSync(path.join(physicalRoot, screenDirectory))) return paths;
+
+  const boardFile = regularApplicationFile(physicalRoot, boardPath);
+  const board = JSON.parse(fs.readFileSync(boardFile.absolutePath, "utf8"));
+  if (!Array.isArray(board?.screens) || !board.screens.length || !Array.isArray(board.assets)) {
+    throw new Error("The delivered screen board must declare its screens and assets.");
+  }
+  const sources = board.screens.map((screen) => screen?.source);
+  if (sources.some((name) => typeof name !== "string" || !name.endsWith(".html")) ||
+      board.assets.some((name) => typeof name !== "string" || !screenAssetExtensions.has(path.posix.extname(name)))) {
+    throw new Error("The screen board must name HTML screens and supported screen assets.");
+  }
+  paths.push(boardPath);
+  for (const name of new Set([...sources, ...board.assets])) {
+    if (!name.split("/").every((part) => /^[a-zA-Z0-9_-][a-zA-Z0-9_.-]*$/.test(part))) {
+      throw new Error("Screen files must have relative paths inside the delivered screen bundle.");
+    }
+    const relativePath = `${screenDirectory}/${name}`;
+    regularApplicationFile(physicalRoot, relativePath);
+    paths.push(relativePath);
+  }
+  return paths.sort();
+}
+
 export function filesystemInventory(root, relativePaths) {
   const physicalRoot = fs.realpathSync(root);
   return relativePaths.map((relativePath) => {
-    const absolutePath = path.join(physicalRoot, ...relativePath.split("/"));
-    let physicalPath;
-    let statistics;
-
-    try {
-      physicalPath = fs.realpathSync(absolutePath);
-      statistics = fs.lstatSync(absolutePath);
-    } catch (error) {
-      throw new Error(`Generated application file is unavailable: ${relativePath}`, {cause: error});
-    }
-
-    if (physicalPath !== absolutePath || !statistics.isFile() || statistics.isSymbolicLink()) {
-      throw new Error(`Unsupported generated application entry: ${relativePath}`);
-    }
+    const {absolutePath, statistics} = regularApplicationFile(physicalRoot, relativePath);
 
     const permissions = statistics.mode & 0o777;
-    if (![0o644, 0o755].includes(permissions)) {
+    // The CLI writes screen copies using the caller's umask. Git records them as non-executable blobs.
+    const validMode = relativePath.startsWith(`${screenDirectory}/`)
+      ? (permissions & 0o111) === 0
+      : [0o644, 0o755].includes(permissions);
+    if (!validMode) {
       throw new Error(
         `Unsupported generated application mode at ${relativePath}: ${permissions.toString(8)}. ` +
           "Compile again into a fresh absent directory instead of changing generated modes.",
@@ -63,7 +103,7 @@ export function filesystemInventory(root, relativePaths) {
 export function committedInventory(root, gitDirectory) {
   const tree = execFileSync(
     "git",
-    ["--git-dir", gitDirectory, "--work-tree", root, "ls-tree", "-rz", "--full-tree", "HEAD"],
+    ["--git-dir", gitDirectory, "--work-tree", root, "ls-tree", "-rz", "--long", "--full-tree", "HEAD"],
     {maxBuffer: 16 * 1024 * 1024},
   );
   const records = [];
@@ -76,14 +116,15 @@ export function committedInventory(root, gitDirectory) {
     const tab = record.indexOf(9);
     if (tab === -1) throw new Error("Git tree output omitted its path separator.");
 
-    const [mode, type, object] = record.subarray(0, tab).toString("ascii").split(" ");
+    const [mode, type, object, size] = record.subarray(0, tab).toString("ascii").trim().split(/\s+/);
     const relativePath = record.subarray(tab + 1).toString("utf8");
     if (type !== "blob" || !["100644", "100755"].includes(mode)) {
       throw new Error(`Unsupported committed application entry: ${relativePath} (${mode} ${type})`);
     }
 
     const contents = execFileSync("git", ["--git-dir", gitDirectory, "cat-file", "blob", object], {
-      maxBuffer: 16 * 1024 * 1024,
+      maxBuffer: Number(size) + 1,
+      stdio: ["ignore", "pipe", "inherit"],
     });
     records.push({path: relativePath, mode, sha256: sha256(contents)});
     start = end + 1;

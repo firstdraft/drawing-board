@@ -1,12 +1,16 @@
 #!/usr/bin/env node
 
-import {captureInventory, verifyInventory} from "./application-repository-inventory-lib.mjs";
+import {captureInventory, firstDraftPaths, verifyInventory} from "./application-repository-inventory-lib.mjs";
 
 function main(arguments_) {
   const [operation, root, inventoryPath, operationPath] = arguments_;
+  if (operation === "firstdraft-paths" && arguments_.length === 2) {
+    process.stdout.write(firstDraftPaths(root).join("\0") + "\0");
+    return;
+  }
   if (arguments_.length !== 4 || !["capture", "verify"].includes(operation)) {
     throw new Error(
-      "Usage: application-repository-inventory.mjs capture ROOT INVENTORY PATHS | verify ROOT INVENTORY GIT_DIR",
+      "Usage: application-repository-inventory.mjs firstdraft-paths ROOT | capture ROOT INVENTORY PATHS | verify ROOT INVENTORY GIT_DIR",
     );
   }
 
