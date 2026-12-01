@@ -34,6 +34,8 @@ open_form() {
             "# organization's Settings): those cannot sign neonctl in. Neon shows the key only once." \
             "NEON_API_KEY=" > "$FORM_FILE") || { echo "[FAIL] could not write $FORM_FILE"; return 1; }
     fi
+    # A Codespaces mount can inherit a default ACL instead of applying the umask.
+    chmod 600 "$FORM_FILE" || { echo "[FAIL] could not make $FORM_FILE private"; return 1; }
     if command -v code >/dev/null 2>&1 && code --reuse-window "$FORM_FILE" >/dev/null 2>&1; then
         echo "OPENED: $FORM_FILE is open in the editor. The attendee pastes the key after NEON_API_KEY= and saves the file, $AGAIN"
     else
