@@ -21,4 +21,4 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: firstdraft/dockerfiles/drawing-board@e2a77e08f07a7824e638bc7e2e7a1ff7d021cae5
+      - uses: firstdraft/dockerfiles/drawing-board@8d6a6f491c3d6a671fa9bc13f1c5416e51612ccc
